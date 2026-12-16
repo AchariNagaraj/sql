@@ -1,17 +1,13 @@
 # Write your MySQL query statement below
 
-with allsubs as (
-    select *
+select a.student_id,a.student_name,b.subject_name, count(c.subject_name) as attended_exams
 from Students a
 cross join Subjects b
-)
+left join Examinations c
+on a.student_id=c.student_id and b.subject_name=c.subject_name
+group by a.student_id,a.student_name,b.subject_name
+order by a.student_id,b.subject_name;
 
-select c.student_id,c.student_name,c.subject_name,count(d.subject_name) as attended_exams
-from allsubs c
-left join Examinations d
-on c.student_id=d.student_id and c.subject_name=d.subject_name
-group by c.student_id,c.student_name,c.subject_name
-order by c.student_id,c.subject_name;
 
 
 
