@@ -7,7 +7,6 @@ with sort as(
     ) as rnk
     from Sales
 )
-
 select product_id,
     year as first_year,
     quantity,
@@ -15,15 +14,3 @@ select product_id,
 from sort
 where rnk=1
 
--- #second type of query
--- SELECT
---     product_id,
---     year as first_year,
---     quantity,
---     price
--- from Sales
--- where (product_id,year) in (
---     select product_id,MIN(year)
---     from sales
---     group by product_id
--- )
